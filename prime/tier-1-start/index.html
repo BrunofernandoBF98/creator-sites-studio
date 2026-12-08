@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="arena">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucas Rezende · Prime Start (One-Page Bento Universal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/prime-themes.css" />
+  <style>
+    html { scroll-padding-top: 84px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Sticky Compact Header */
+    header.p-nav {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--header-bg); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-row {
+      min-height: 70px; padding: 8px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .brand-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+    .brand-role { font-size: 0.72rem; color: var(--ink-muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.86rem; font-weight: 500; color: var(--ink-muted); }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Bento Hero */
+    .hero { padding: 34px 0 56px; }
+    .bento-hero {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .bento-cell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero h1 { font-size: clamp(2.15rem, 4.6vw, 3.7rem); margin: 0 0 16px; }
+    .hero p.lead { color: var(--ink-muted); font-size: 1rem; margin: 0 0 24px; max-width: 52ch; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .kpi-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      padding-top: 20px; border-top: 1px solid var(--line);
+    }
+    .kpi-tile { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .kpi-tile strong { display: block; font-family: var(--font-display); font-size: 1.35rem; line-height: 1.1; }
+    .kpi-tile span { font-size: 0.72rem; color: var(--ink-muted); }
+
+    .portrait-cell {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--line); min-height: 460px; background: var(--surface);
+    }
+    .portrait-cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+    .portrait-badge {
+      position: absolute; left: 14px; right: 14px; bottom: 14px;
+      background: rgba(10, 12, 16, 0.84); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 14px;
+      padding: 12px 14px; color: #F5F6F8;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.8rem;
+    }
+    .portrait-badge strong { color: var(--accent); }
+
+    /* Sections */
+    .sec { padding: 64px 0; }
+    .sec-alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec-h { font-size: clamp(1.7rem, 3.2vw, 2.45rem); margin: 0 0 10px; }
+    .sec-sub { color: var(--ink-muted); margin: 0 0 28px; max-width: 56ch; font-size: 0.94rem; }
+
+    /* Social Metrics */
+    .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .soc-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+      padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .soc-top { display: flex; justify-content: space-between; align-items: center; }
+    .soc-er { font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .soc-num { font-family: var(--font-display); font-size: 2.15rem; font-weight: 700; line-height: 1; }
+    .soc-foot { font-size: 0.82rem; color: var(--ink-muted); padding-top: 10px; border-top: 1px solid var(--line); }
+
+    /* About Bento */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .about-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 30px; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+    }
+    .scene-card {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--line); min-height: 300px;
+    }
+    .scene-card img { width: 100%; height: 100%; object-fit: cover; }
+    .scene-cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 28px 18px 14px;
+      background: linear-gradient(180deg, transparent, rgba(8,10,14,0.88));
+      color: #F5F6F8; font-size: 0.82rem; font-weight: 500;
+    }
+
+    /* Brands */
+    .brands-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .b-tile {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 18px 12px; text-align: center;
+    }
+    .b-tile strong { display: block; font-family: var(--font-display); font-size: 0.96rem; letter-spacing: 0.08em; }
+    .b-tile span { font-size: 0.7rem; color: var(--ink-muted); }
+
+    /* Hybrid Work Cards */
+    .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .w-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+      overflow: hidden; cursor: pointer; padding: 0; text-align: left;
+      transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column;
+    }
+    .w-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .w-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #07080B; }
+    .w-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: transform 0.4s; }
+    .w-card:hover .w-media img { transform: scale(1.04); }
+    .w-tag-top {
+      position: absolute; left: 12px; top: 12px;
+      background: rgba(10,12,16,0.8); color: #F5F6F8;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
+    }
+    .w-dur {
+      position: absolute; right: 12px; top: 12px;
+      background: rgba(10,12,16,0.8); color: #F5F6F8;
+      padding: 4px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 600;
+    }
+    .w-play {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-ink);
+      display: grid; place-items: center; font-size: 0.95rem; font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    }
+    .w-body { padding: 18px; }
+    .w-brand { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; }
+    .w-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin: 5px 0 6px; line-height: 1.25; }
+    .w-kpi { font-size: 0.82rem; color: var(--ink-muted); }
+
+    /* Contact Closing Bento */
+    .close-box {
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
+      padding: 48px 36px; text-align: center;
+    }
+    .close-box h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin: 0 0 12px; }
+    .close-box p { color: var(--ink-muted); max-width: 50ch; margin: 0 auto 24px; }
+    .close-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .close-meta {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;
+      padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.84rem; color: var(--ink-muted);
+    }
+    .close-meta strong { color: var(--ink); }
+
+    footer.p-foot { padding: 28px 0 74px; text-align: center; font-size: 0.78rem; color: var(--ink-muted); }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .bento-hero, .about-grid, .social-grid, .work-grid { grid-template-columns: 1fr; }
+      .portrait-cell { order: -1; min-height: 390px; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .brands-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 16px; }
+      .bento-cell, .about-card, .close-box { padding: 22px 18px; }
+      .hero-ctas .btn, .close-btns .btn { width: 100%; }
+      .nav-row .btn { min-height: 36px; padding: 6px 12px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body data-tier="prime-1">
+  <header class="p-nav">
+    <div class="wrap nav-row">
+      <a href="#inicio" class="brand">
+        <span class="brand-name" id="b-name">Lucas Rezende</span>
+        <span class="brand-role" id="b-role"></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação">
+        <a href="#numeros">Números</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#marcas">Marcas</a>
+        <a href="#trabalhos">Trabalhos</a>
+      </nav>
+      <a class="btn btn-accent btn-sm" id="nav-wa" target="_blank" rel="noopener">Contato Comercial ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap bento-hero">
+        <div class="bento-cell">
+          <div>
+            <p class="kicker"><span class="kicker-dot"></span><span id="h-badge"></span></p>
+            <h1 class="display"><span id="h-start"></span> <em id="h-accent"></em></h1>
+            <p class="lead" id="h-sub"></p>
+            <div class="hero-ctas">
+              <a class="btn btn-accent" id="hero-wa" target="_blank" rel="noopener">Solicitar Proposta ↗</a>
+              <a class="btn btn-outline" href="#trabalhos">Ver Trabalhos ↓</a>
+            </div>
+          </div>
+          <div class="kpi-row" id="kpi-row"></div>
+        </div>
+
+        <div class="portrait-cell">
+          <img id="hero-portrait" src="../../assets/prime-hero-portrait.jpg" alt="Lucas Rezende — Retrato Oficial" fetchpriority="high" />
+          <div class="portrait-badge">
+            <span id="p-city">Belo Horizonte, MG · Brasil</span>
+            <strong>NF-e &amp; Contrato</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="numeros">
+      <div class="wrap">
+        <p class="kicker"><span class="kicker-dot"></span>ALCANCE &amp; PLATAFORMAS</p>
+        <h2 class="display sec-h">Números reais de <em>audiência.</em></h2>
+        <p class="sec-sub" id="num-sub">Canais oficiais ativos com comunidade engajada e alto poder de resposta comercial.</p>
+        <div class="social-grid" id="social-grid"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="sobre">
+      <div class="wrap about-grid">
+        <div class="about-card">
+          <p class="kicker" style="margin-bottom:4px"><span class="kicker-dot"></span>QUEM SOU</p>
+          <h2 class="display sec-h" style="margin-bottom:6px">Conteúdo profissional com <em>entrega previsível.</em></h2>
+          <p id="about-bio" style="color:var(--ink-muted);margin:0"></p>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.84rem;color:var(--ink-muted)">
+            <span><strong style="color:var(--ink)">Base:</strong> Belo Horizonte, MG</span>
+            <span><strong style="color:var(--ink)">Atuação:</strong> Digital + Presencial Brasil</span>
+            <span><strong style="color:var(--ink)">Retorno:</strong> Até 3h úteis</span>
+          </div>
+        </div>
+        <div class="scene-card">
+          <img id="scene-img" src="../../assets/prime-sports.jpg" alt="Ambiente de produção" loading="lazy" />
+          <div class="scene-cap" id="scene-cap"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="marcas">
+      <div class="wrap">
+        <p class="kicker"><span class="kicker-dot"></span>MARCAS &amp; PROJETOS</p>
+        <h2 class="display sec-h">Quem já <em>confiou</em> no trabalho.</h2>
+        <p class="sec-sub">Campanhas digitais, patrocínios de conteúdo, ativações e eventos corporativos.</p>
+        <div class="brands-grid" id="brands-grid"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="trabalhos">
+      <div class="wrap">
+        <p class="kicker"><span class="kicker-dot"></span>PORTFÓLIO DE ENTREGAS</p>
+        <h2 class="display sec-h">Trabalhos em <em>destaque.</em></h2>
+        <p class="sec-sub">Clique em qualquer card para abrir a prévia interativa com estrutura de roteiro e resultado.</p>
+        <div class="work-grid" id="work-grid"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="contato" style="padding-top:12px">
+      <div class="wrap">
+        <div class="close-box">
+          <p class="kicker" style="justify-content:center"><span class="kicker-dot"></span>PARCERIAS &amp; AGENDA</p>
+          <h2 class="display">Vamos colocar sua marca no <em>próximo projeto?</em></h2>
+          <p>Envie uma mensagem direta para consultar disponibilidade de agenda, formatos comerciais e tabela atualizada.</p>
+          <div class="close-btns">
+            <a class="btn btn-accent" id="foot-wa" target="_blank" rel="noopener">Chamar no WhatsApp ↗</a>
+            <button type="button" class="btn btn-outline" id="copy-email">Copiar E-mail Comercial</button>
+          </div>
+          <div class="close-meta" id="close-meta"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="p-foot">
+    <div class="wrap">
+      Lucas Rezende · Linha Prime Start (Tier 1 · Modelo Demonstrativo Fictício) · © 2026
+    </div>
+  </footer>
+
+  <script src="../shared/prime-data.js"></script>
+  <script src="../shared/prime-video-modal.js"></script>
+  <script src="../shared/prime-controls.js"></script>
+  <script>
+    window.renderPrimePage = function (nicheKey) {
+      const S = window.PRIME_SHARED;
+      const N = window.PRIME_NICHES[nicheKey] || window.PRIME_NICHES.esportes;
+
+      document.title = `${S.personaName} · ${N.shortLabel} (Prime Start)`;
+      document.getElementById("b-role").textContent = N.role;
+      document.getElementById("h-badge").textContent = N.badge;
+      document.getElementById("h-start").textContent = N.headlineStart;
+      document.getElementById("h-accent").textContent = N.headlineAccent;
+      document.getElementById("h-sub").textContent = N.subheadline;
+      document.getElementById("about-bio").textContent = N.bio;
+      document.getElementById("scene-img").src = N.heroScene;
+      document.getElementById("scene-cap").textContent = N.heroSceneCaption;
+
+      const waUrl = window.buildPrimeWhatsApp(`Olá ${S.firstName}! Vim pelo seu site (${N.shortLabel}) e gostaria de conversar sobre uma parceria comercial.`);
+      ["nav-wa", "hero-wa", "foot-wa"].forEach((id) => (document.getElementById(id).href = waUrl));
+
+      document.getElementById("kpi-row").innerHTML = N.topKpis
+        .map((k) => `<div class="kpi-tile"><strong class="tabular">${k.value}</strong><span>${k.label}</span></div>`)
+        .join("");
+
+      document.getElementById("social-grid").innerHTML = N.socials
+        .map(
+          (s) => `
+          <article class="soc-card">
+            <div class="soc-top"><strong>${s.network}</strong><span class="soc-er mono">${s.er}</span></div>
+            <div class="soc-num tabular">${s.followers}</div>
+            <div style="font-size:.82rem;color:var(--accent);font-weight:600">${s.reach}</div>
+            <div class="soc-foot">${s.note}</div>
+          </article>`
+        )
+        .join("");
+
+      document.getElementById("brands-grid").innerHTML = N.brands
+        .map((b) => `<div class="b-tile"><strong>${b.name}</strong><span>${b.cat}</span></div>`)
+        .join("");
+
+      const wGrid = document.getElementById("work-grid");
+      wGrid.innerHTML = N.works
+        .map(
+          (w, idx) => `
+          <button type="button" class="w-card" data-work-idx="${idx}">
+            <div class="w-media">
+              <img src="${w.image}" alt="${w.title}" loading="lazy" />
+              <span class="w-tag-top">${w.catLabel} · ${w.aspect}</span>
+              <span class="w-dur mono">${w.duration}</span>
+              <span class="w-play" aria-hidden="true">▶</span>
+            </div>
+            <div class="w-body">
+              <div class="w-brand">${w.brand}</div>
+              <div class="w-title">${w.title}</div>
+              <div class="w-kpi">${w.kpi}</div>
+            </div>
+          </button>`
+        )
+        .join("");
+
+      wGrid.querySelectorAll("[data-work-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => window.openPrimeMedia(N.works[Number(btn.dataset.workIdx)]));
+      });
+
+      document.getElementById("close-meta").innerHTML = `
+        <span>WhatsApp: <strong>${S.contact.whatsappDisplay}</strong></span>
+        <span>E-mail: <strong>${S.contact.email}</strong></span>
+        <span>SLA: <strong>${S.contact.responseSla}</strong></span>
+      `;
+    };
+
+    document.getElementById("copy-email").addEventListener("click", () => {
+      window.copyPrimeText(window.PRIME_SHARED.contact.email, `E-mail copiado: ${window.PRIME_SHARED.contact.email}`);
+    });
+
+    window.renderPrimePage(window.getPrimeContext().nicheKey);
+  </script>
+</body>
+</html>

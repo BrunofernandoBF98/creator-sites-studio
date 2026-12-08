@@ -312,7 +312,8 @@
       .hero-grid { grid-template-columns: 1fr; }
       .hero-preview-card { max-width: 380px; }
       .data-grid { grid-template-columns: repeat(2, 1fr); }
-      .tiers-grid { grid-template-columns: 1fr; }
+      .tiers-grid, #prime-tiers-grid { grid-template-columns: 1fr !important; }
+      .prime-spotlight { grid-template-columns: 1fr !important; }
       .scale-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
@@ -336,12 +337,12 @@
         <span class="brand-sub">Vitrine Comercial · Protótipos Padrão (4 Tiers)</span>
       </div>
       <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#dados">Dados de Mercado</a>
-        <a href="#tiers">Os 4 Protótipos</a>
+        <a href="#linha-prime">Linha Prime (Universal)</a>
+        <a href="#tiers">Linha Editorial (Beleza/UGC)</a>
         <a href="#comparativo">Comparativo</a>
-        <a href="#escala">Escala &amp; Venda</a>
+        <a href="#escala">Escala &amp; Hospedagem</a>
       </nav>
-      <a class="btn btn-dark" href="#tiers">Ver Protótipos ↓</a>
+      <a class="btn btn-dark" href="#linha-prime">Ver Modelos ↓</a>
     </div>
   </header>
 
@@ -352,13 +353,13 @@
           <p class="eyebrow">APRESENTAÇÃO COMERCIAL · MERCADO DE INFLUENCIADORES</p>
           <h1 class="serif">Sites projetados para influenciadores fecharem <em>mais contratos</em> com marcas.</h1>
           <p class="lead">
-            4 modelos padronizados — do One-Page acessível e escalável até o Creator Business Hub completo —
-            construídos com a mesma base modular: basta trocar o conteúdo e a identidade visual para entregar
-            em tempo recorde com estética de revista e conversão comprovada.
+            <strong>2 linhas padronizadas</strong> — <em>Linha Prime Universal</em> (Esportes, TV/Jornalismo, Finanças e Turismo) e
+            <em>Linha Editorial</em> (Moda, Beleza, UGC e Lifestyle) — do One-Page acessível ao Hub Executivo completo.
+            Mesma base escalável: basta trocar conteúdo e identidade visual para entregar em tempo recorde.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-light" href="#tiers">Explorar os 4 Tiers ↓</a>
-            <a class="btn btn-outline-dark" href="./tier-4-signature/index.html" data-carry-theme>Abrir Versão Mais Completa ↗</a>
+            <a class="btn btn-light" href="#linha-prime">Linha Prime · Esportes / TV / Finanças / Turismo ↓</a>
+            <a class="btn btn-outline-dark" href="#tiers">Linha Editorial · Beleza &amp; UGC ↓</a>
           </div>
           <div class="theme-pills" role="group" aria-label="Testar identidade visual">
             <span class="label">Testar ID Visual:</span>
@@ -406,15 +407,116 @@
       </div>
     </section>
 
+    <section class="section" id="linha-prime" style="border-bottom:1px solid var(--line)">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">NOVA LINHA 01 · UNIVERSAL / MASCULINO-NEUTRO · 1 BASE × 4 NICHOS</p>
+            <h2 class="serif">Linha Prime — Esportes, TV, <em>Finanças &amp; Turismo.</em></h2>
+          </div>
+          <p class="sub">
+            Um único template Bento/Broadcast escalável (zero retrabalho) que veste instantaneamente qualquer nicho via link direto — ideal para abordar creators de futebol, jornalistas/apresentadores, finanças e viagens.
+          </p>
+        </div>
+
+        <div style="background:var(--dark);color:var(--ink-on-dark);border-radius:var(--radius-lg);padding:26px;margin-bottom:26px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;align-items:center" class="prime-spotlight">
+          <div>
+            <p class="eyebrow eyebrow-dark" style="margin-bottom:10px">MODO CAMALEÃO · ESCOLHA O NICHO PARA TESTAR AGORA</p>
+            <h3 class="serif" style="font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 10px" id="ps-title">Esportes &amp; Futebol (Pós-Jogo, Lives &amp; Patrocínios)</h3>
+            <p style="color:var(--ink-on-dark-muted);font-size:.92rem;margin:0 0 18px" id="ps-desc">
+              Cobertura diária esportiva, cotas de patrocínio de YouTube/Lives, presença VIP em camarotes, Reels/Shorts e conformidade CONAR — com persona fictícia Lucas Rezende.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px" role="group" aria-label="Escolher nicho Linha Prime">
+              <button type="button" class="theme-chip active" data-prime-niche="esportes">Esportes / Futebol</button>
+              <button type="button" class="theme-chip" data-prime-niche="tv">TV, Jornalismo &amp; MC</button>
+              <button type="button" class="theme-chip" data-prime-niche="financas">Finanças &amp; Negócios</button>
+              <button type="button" class="theme-chip" data-prime-niche="turismo">Turismo &amp; Destinos</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a class="btn btn-light" id="ps-open-t1" href="./prime/tier-1-start/index.html?nicho=esportes">Abrir Prime Start ↗</a>
+              <a class="btn btn-outline-dark" id="ps-open-t2" href="./prime/tier-2-pro/index.html?nicho=esportes">Abrir Prime Pro ↗</a>
+              <a class="btn btn-outline-dark" id="ps-open-t3" href="./prime/tier-3-executive/index.html?nicho=esportes">Abrir Prime Executive ↗</a>
+            </div>
+          </div>
+          <div style="border-radius:16px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line-dark);position:relative">
+            <img id="ps-img" src="./assets/prime-sports.jpg" alt="Prévia Linha Prime" style="width:100%;height:100%;object-fit:cover" />
+            <span style="position:absolute;left:12px;bottom:12px;background:rgba(10,12,16,.84);color:#F5F6F8;padding:5px 11px;border-radius:999px;font-size:.74rem;font-weight:600" id="ps-badge">Persona Padrão · Lucas Rezende (BH)</span>
+          </div>
+        </div>
+
+        <div class="tiers-grid" style="grid-template-columns:repeat(3,1fr)" id="prime-tiers-grid">
+          <article class="tier-card">
+            <div>
+              <div class="tier-top">
+                <span class="tier-badge">Prime Tier 01 · Escalável</span>
+                <span class="tier-time">~45 min</span>
+              </div>
+              <h3 class="tier-title">Prime Start</h3>
+              <div class="tier-price tabular">Sugestão: R$ 490 – R$ 890</div>
+              <p class="tier-summary">One-Page Bento moderna e direta ao ponto para criadores que ainda não têm site.</p>
+              <ul class="tier-list">
+                <li><span class="chk">✓</span><span>Hero Bento + foto + 4 KPIs + números das redes</span></li>
+                <li><span class="chk">✓</span><span>Bio + cena do nicho + marcas parceiras</span></li>
+                <li><span class="chk">✓</span><span>4 trabalhos clicáveis (16:9 e 9:16) + WhatsApp</span></li>
+              </ul>
+            </div>
+            <div class="tier-foot">
+              <a class="btn btn-dark" data-prime-link="./prime/tier-1-start/index.html" href="./prime/tier-1-start/index.html?nicho=esportes">Abrir Prime Start ↗</a>
+            </div>
+          </article>
+
+          <article class="tier-card">
+            <div>
+              <div class="tier-top">
+                <span class="tier-badge">Prime Tier 02 · Mídia Kit</span>
+                <span class="tier-time">~2–3h</span>
+              </div>
+              <h3 class="tier-title">Prime Pro</h3>
+              <div class="tier-price tabular">Sugestão: R$ 1.490 – R$ 2.490</div>
+              <p class="tier-summary">Mídia Kit + Showreel 16:9 + Portfólio híbrido filtrável + formatos comerciais prontos.</p>
+              <ul class="tier-list">
+                <li><span class="chk">✓</span><span>Showreel em destaque + Marquee de marcas</span></li>
+                <li><span class="chk">✓</span><span>Demografia (gênero, idade, regiões) + perfil público</span></li>
+                <li><span class="chk">✓</span><span>Formatos de Publi, Patrocínio, MC/Palestra ou Hotel</span></li>
+              </ul>
+            </div>
+            <div class="tier-foot">
+              <a class="btn btn-dark" data-prime-link="./prime/tier-2-pro/index.html" href="./prime/tier-2-pro/index.html?nicho=esportes">Abrir Prime Pro ↗</a>
+            </div>
+          </article>
+
+          <article class="tier-card featured">
+            <div>
+              <div class="tier-top">
+                <span class="tier-badge">Prime Tier 03 · Completo</span>
+                <span class="tier-time">Flagship</span>
+              </div>
+              <h3 class="tier-title">Prime Executive</h3>
+              <div class="tier-price tabular">Sugestão: R$ 3.200 – R$ 6.500+</div>
+              <p class="tier-summary">Hub completo para jornalistas de TV, grandes creators esportivos, finanças e turismo.</p>
+              <ul class="tier-list">
+                <li><span class="chk">✓</span><span>Dashboard por canal + Cases ROI + Depoimentos</span></li>
+                <li><span class="chk">✓</span><span>Palco/Palestras/MC + Simulador de Proposta &amp; Briefing</span></li>
+                <li><span class="chk">✓</span><span>Mídia Kit PDF 1-clique + Compliance/NF-e + FAQ</span></li>
+              </ul>
+            </div>
+            <div class="tier-foot">
+              <a class="btn btn-light" data-prime-link="./prime/tier-3-executive/index.html" href="./prime/tier-3-executive/index.html?nicho=esportes">Abrir Prime Executive ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="tiers">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">ESCADA DE PRODUTOS · 4 NÍVEIS DE PREÇO</p>
-            <h2 class="serif">Um protótipo ideal para cada fase do <em>influenciador.</em></h2>
+            <p class="eyebrow">LINHA 02 · EDITORIAL BELEZA, MODA, UGC &amp; LIFESTYLE</p>
+            <h2 class="serif">Linha Editorial — Clara Motta <em>(4 Níveis).</em></h2>
           </div>
           <p class="sub">
-            Todos os 4 layouts já estão navegáveis, responsivos para desktop e celular e compatíveis com troca instantânea de identidade visual.
+            Estética de revista voltada ao público feminino, skincare, moda e creators UGC — todos responsivos e com troca de 4 identidades visuais ao vivo.
           </p>
         </div>
 
@@ -666,6 +768,54 @@
       chips.forEach((c) => c.addEventListener("click", () => {
         applyTheme(c.dataset.hubTheme);
         window.showCopyToast(`Identidade aplicada: ${c.textContent.trim()}`);
+      }));
+
+      // Prime Niche Spotlight Switcher
+      const PRIME_META = {
+        esportes: {
+          title: "Esportes & Futebol (Pós-Jogo, Lives & Patrocínios)",
+          desc: "Cobertura diária esportiva, cotas de patrocínio de YouTube/Lives, presença VIP em camarotes, Reels/Shorts e conformidade CONAR — persona Lucas Rezende.",
+          img: "./assets/prime-sports.jpg",
+          badge: "Preset Ativo · Esportes (BH / Brasil)"
+        },
+        tv: {
+          title: "Apresentador de TV, Jornalista & Mestre de Cerimônias",
+          desc: "Showreel 16:9, Mestre de Cerimônias, Palestras, Media Training, mediação de painéis corporativos, Compliance Editorial/Emissora e Press Kit PDF.",
+          img: "./assets/prime-tv-stage.jpg",
+          badge: "Preset Ativo · TV, Jornalismo & Palco"
+        },
+        financas: {
+          title: "Finanças, Investimentos & Negócios (YouTube + Newsletter)",
+          desc: "Métricas de alta intenção, Newsletter com 44% de abertura, perfil de renda da audiência, integrações de 90s para bancos/corretoras e rigor CVM/CONAR.",
+          img: "./assets/prime-finance.jpg",
+          badge: "Preset Ativo · Finanças & Negócios"
+        },
+        turismo: {
+          title: "Turismo, Hotelaria & Filmmaking 4K",
+          desc: "Portfólio cinematográfico de destinos e resorts, press trips, entrega de acervo 4K + drone licenciado para hotéis e campanhas de alta conversão.",
+          img: "./assets/prime-travel.jpg",
+          badge: "Preset Ativo · Turismo & Hotelaria"
+        }
+      };
+
+      const primeBtns = document.querySelectorAll("[data-prime-niche]");
+      function setPrimeNiche(nKey) {
+        const m = PRIME_META[nKey] || PRIME_META.esportes;
+        primeBtns.forEach((b) => b.classList.toggle("active", b.dataset.primeNiche === nKey));
+        document.getElementById("ps-title").textContent = m.title;
+        document.getElementById("ps-desc").textContent = m.desc;
+        document.getElementById("ps-img").src = m.img;
+        document.getElementById("ps-badge").textContent = m.badge;
+        document.getElementById("ps-open-t1").href = `./prime/tier-1-start/index.html?nicho=${nKey}`;
+        document.getElementById("ps-open-t2").href = `./prime/tier-2-pro/index.html?nicho=${nKey}`;
+        document.getElementById("ps-open-t3").href = `./prime/tier-3-executive/index.html?nicho=${nKey}`;
+        document.querySelectorAll("[data-prime-link]").forEach((a) => {
+          a.href = `${a.dataset.primeLink}?nicho=${nKey}`;
+        });
+      }
+      primeBtns.forEach((b) => b.addEventListener("click", () => {
+        setPrimeNiche(b.dataset.primeNiche);
+        window.showCopyToast(`Linha Prime configurada para: ${b.textContent.trim()}`);
       }));
     })();
   </script>
