@@ -1,0 +1,318 @@
+/* ==========================================================================
+   MASTER DESIGN TOKENS — 4 EDITORIAL VISUAL IDENTITY PRESETS
+   Basta trocar data-theme="editorial | obsidian | terracota | sage" no <html>
+   para transformar completamente a identidade visual mantendo contraste AA+.
+   ========================================================================== */
+
+:root,
+[data-theme="editorial"] {
+  --bg: #F6F0E8;
+  --bg-alt: #EFE6DA;
+  --surface: #FFFFFF;
+  --surface-soft: #FAF6F0;
+  --dark: #1D1416;
+  --dark-elevated: #291D20;
+  --ink: #1D1416;
+  --ink-muted: #5B4D50;
+  --ink-on-dark: #F6F0E8;
+  --ink-on-dark-muted: #CFC3BB;
+  --accent: #8E1B24;
+  --accent-hover: #70141C;
+  --accent-soft: rgba(142, 27, 36, 0.09);
+  --accent-on-dark: #F0C6C9;
+  --eyebrow-on-dark: #E8B9BD;
+  --line: #DCCFC0;
+  --line-dark: rgba(246, 240, 232, 0.16);
+  --header-bg: rgba(246, 240, 232, 0.92);
+  --shadow-card: 0 22px 48px -28px rgba(29, 20, 22, 0.24);
+  --shadow-float: 0 28px 60px -24px rgba(29, 20, 22, 0.42);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}
+
+[data-theme="obsidian"] {
+  --bg: #0E0E11;
+  --bg-alt: #15151A;
+  --surface: #1B1B22;
+  --surface-soft: #22222B;
+  --dark: #070709;
+  --dark-elevated: #14141A;
+  --ink: #F5F2EC;
+  --ink-muted: #ABA69E;
+  --ink-on-dark: #F5F2EC;
+  --ink-on-dark-muted: #B6B1A8;
+  --accent: #D4AF6A;
+  --accent-hover: #E3C282;
+  --accent-soft: rgba(212, 175, 106, 0.14);
+  --accent-on-dark: #E7C88B;
+  --eyebrow-on-dark: #D4AF6A;
+  --line: rgba(245, 242, 236, 0.13);
+  --line-dark: rgba(245, 242, 236, 0.14);
+  --header-bg: rgba(14, 14, 17, 0.90);
+  --shadow-card: 0 22px 50px -24px rgba(0, 0, 0, 0.65);
+  --shadow-float: 0 28px 64px -20px rgba(0, 0, 0, 0.78);
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}
+
+[data-theme="terracota"] {
+  --bg: #FBF6F0;
+  --bg-alt: #F2E7DA;
+  --surface: #FFFFFF;
+  --surface-soft: #FDF9F4;
+  --dark: #251914;
+  --dark-elevated: #33231C;
+  --ink: #251914;
+  --ink-muted: #665246;
+  --ink-on-dark: #FBF6F0;
+  --ink-on-dark-muted: #D8C7BA;
+  --accent: #C0502A;
+  --accent-hover: #9E3E1E;
+  --accent-soft: rgba(192, 80, 42, 0.10);
+  --accent-on-dark: #F3B79B;
+  --eyebrow-on-dark: #EBB094;
+  --line: #E2D2C1;
+  --line-dark: rgba(251, 246, 240, 0.16);
+  --header-bg: rgba(251, 246, 240, 0.92);
+  --shadow-card: 0 22px 48px -28px rgba(37, 25, 20, 0.22);
+  --shadow-float: 0 28px 60px -24px rgba(37, 25, 20, 0.42);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}
+
+[data-theme="sage"] {
+  --bg: #F4F6F2;
+  --bg-alt: #E7EDE3;
+  --surface: #FFFFFF;
+  --surface-soft: #F8FAF6;
+  --dark: #16231B;
+  --dark-elevated: #203127;
+  --ink: #16231B;
+  --ink-muted: #4B5C51;
+  --ink-on-dark: #F4F6F2;
+  --ink-on-dark-muted: #C5D3C9;
+  --accent: #2D6246;
+  --accent-hover: #214B35;
+  --accent-soft: rgba(45, 98, 70, 0.10);
+  --accent-on-dark: #B5DFC5;
+  --eyebrow-on-dark: #A9D4BA;
+  --line: #CFDACA;
+  --line-dark: rgba(244, 246, 242, 0.16);
+  --header-bg: rgba(244, 246, 242, 0.92);
+  --shadow-card: 0 22px 48px -28px rgba(22, 35, 27, 0.20);
+  --shadow-float: 0 28px 60px -24px rgba(22, 35, 27, 0.40);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}
+
+/* Base Reset & Utilities */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+
+.on-dark .eyebrow,
+.eyebrow-dark {
+  color: var(--eyebrow-on-dark);
+}
+
+.serif {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.serif em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.on-dark .serif em {
+  color: var(--accent-on-dark);
+}
+
+/* Primary & Secondary Pills */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn-dark:hover {
+  opacity: 0.92;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme="obsidian"] .btn-accent {
+  color: #121215;
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+
+.btn-light {
+  background: var(--ink-on-dark);
+  color: var(--dark);
+}
+
+.btn-light:hover {
+  opacity: 0.92;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  border-color: var(--ink);
+}
+
+.btn-outline-dark {
+  background: transparent;
+  border-color: rgba(246, 240, 232, 0.34);
+  color: var(--ink-on-dark);
+}
+
+.btn-outline-dark:hover {
+  border-color: var(--ink-on-dark);
+  background: rgba(246, 240, 232, 0.08);
+}
+
+/* Toast Notification */
+.copy-toast {
+  position: fixed;
+  bottom: 74px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--dark);
+  color: var(--ink-on-dark);
+  border: 1px solid var(--line-dark);
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.copy-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean Print Defaults */
+@media print {
+  .no-print,
+  #demo-presentation-bar {
+    display: none !important;
+  }
+}

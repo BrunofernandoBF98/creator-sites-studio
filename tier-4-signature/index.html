@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clara Motta · Creator Business Hub Flagship (Tier 4 · Signature)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/themes.css" />
+  <style>
+    html { scroll-padding-top: 90px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+    /* Flagship Sticky Header with Dual-Funnel Mode Switcher */
+    header.sig-header {
+      position: sticky;
+      top: 0;
+      z-index: 65;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .sig-nav {
+      min-height: 74px;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+    .brand-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; line-height: 1.05; white-space: nowrap; }
+    .brand-sub { font-size: 0.61rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted); font-weight: 600; white-space: nowrap; }
+
+    .funnel-switch {
+      display: inline-flex;
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .fs-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .fs-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-sm { min-height: 40px; padding: 8px 16px; font-size: 0.82rem; }
+
+    /* Flagship Bento Magazine Hero */
+    .hero {
+      background: var(--dark);
+      color: var(--ink-on-dark);
+      padding: 64px 0 68px;
+    }
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-top-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .h-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-dark);
+      color: var(--ink-on-dark-muted);
+    }
+    .h-tag.accent { border-color: rgba(240,198,201,0.35); color: var(--accent-on-dark); background: rgba(255,255,255,0.05); }
+    .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.7rem); margin: 12px 0 18px; max-width: 13ch; }
+    .hero p.lead { color: var(--ink-on-dark-muted); font-size: 1.04rem; max-width: 50ch; margin: 0 0 26px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .bento-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-dark);
+    }
+    .b-kpi {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line-dark);
+      border-radius: 14px;
+      padding: 14px 14px;
+    }
+    .b-kpi strong { display: block; font-family: var(--font-display); font-size: 1.65rem; color: var(--ink-on-dark); line-height: 1.05; }
+    .b-kpi span { font-size: 0.74rem; color: var(--ink-on-dark-muted); }
+
+    .hero-photo-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 520px;
+      border: 1px solid var(--line-dark);
+      box-shadow: var(--shadow-float);
+    }
+    .hero-photo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+    .hero-photo-overlay {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      background: rgba(16, 12, 14, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-photo-overlay strong { display: block; font-size: 0.96rem; color: #fff; }
+    .hero-photo-overlay span { font-size: 0.78rem; color: var(--ink-on-dark-muted); }
+
+    /* Subnav Anchor Strip */
+    .sub-strip {
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-strip::-webkit-scrollbar { display: none; }
+    .sub-strip-inner {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      white-space: nowrap;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .sub-strip-inner a:hover { color: var(--accent); }
+
+    /* Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--line);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .marquee-track { display: flex; gap: 14px; width: max-content; animation: sigMarq 34s linear infinite; }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes sigMarq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .logo-card {
+      width: 190px; height: 78px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .logo-card strong { font-size: 0.92rem; letter-spacing: 0.14em; }
+    .logo-card strong.s-serif { font-family: var(--font-display); font-size: 1.16rem; letter-spacing: 0.03em; }
+    .logo-card span { font-size: 0.66rem; color: var(--ink-muted); }
+
+    /* Sections */
+    .sec { padding: 92px 0; }
+    .sec-alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec-dark { background: var(--dark); color: var(--ink-on-dark); }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: clamp(2rem, 4.2vw, 3.35rem); margin: 0; max-width: 17ch; }
+    .sec-head p.lead { max-width: 48ch; color: var(--ink-muted); margin: 0; font-size: 0.95rem; }
+    .sec-dark .sec-head p.lead { color: var(--ink-on-dark-muted); }
+
+    /* Interactive Audience Analytics Dashboard */
+    .net-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .net-tab {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .net-tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .dash-top { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .dash-stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .dash-stat span.lbl { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); font-weight: 700; display: block; margin-bottom: 8px; }
+    .dash-stat strong { font-family: var(--font-display); font-size: 2.15rem; line-height: 1.05; display: block; margin-bottom: 6px; }
+    .dash-stat small { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+
+    .demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .demo-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 24px; }
+    .demo-card h3 { font-family: var(--font-display); font-size: 1.32rem; margin: 0 0 16px; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 5px; }
+    .bar-track { height: 8px; background: var(--bg-alt); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+
+    /* Cases & Testimonials */
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+    .case-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
+    .case-img { aspect-ratio: 16 / 10; position: relative; overflow: hidden; }
+    .case-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .case-pill { position: absolute; left: 14px; top: 14px; background: rgba(16,12,14,0.84); color: #F6F0E8; padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .case-body { padding: 22px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 16px; }
+    .case-fmt { font-size: 0.74rem; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .case-body h3 { font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 8px; line-height: 1.18; }
+    .case-body p { font-size: 0.87rem; color: var(--ink-muted); margin: 0; }
+    .case-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .case-kpis strong { display: block; font-family: var(--font-display); font-size: 1.32rem; line-height: 1.1; }
+    .case-kpis span { font-size: 0.7rem; color: var(--ink-muted); display: block; }
+
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .testi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; margin: 0; }
+    .testi p { font-family: var(--font-display); font-style: italic; font-size: 1.14rem; line-height: 1.42; margin: 0; }
+    .testi footer strong { display: block; font-size: 0.88rem; }
+    .testi footer span { font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* Video Portfolio */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .f-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-muted); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .f-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .v-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .v-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; padding: 0; text-align: left; transition: transform 0.22s, border-color 0.22s; }
+    .v-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .v-media { position: relative; aspect-ratio: 9 / 13; overflow: hidden; background: var(--dark); }
+    .v-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s; }
+    .v-card:hover .v-media img { transform: scale(1.04); }
+    .v-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(246,240,232,0.94); color: #1D1416; display: grid; place-items: center; }
+    .v-dur { position: absolute; right: 12px; top: 12px; background: rgba(16,12,14,0.8); color: #fff; font-size: 0.72rem; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
+    .v-body { padding: 16px; }
+    .v-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; }
+    .v-title { font-weight: 700; font-size: 0.96rem; margin: 5px 0 4px; }
+    .v-kpi { font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* INTERACTIVE PROPOSAL & BRIEFING SIMULATOR (CROWN JEWEL) */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .sim-builder {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: grid;
+      gap: 24px;
+    }
+    .sim-step-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sim-chip {
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .sim-chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .addons-check { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .chk-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+    .chk-card input { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; }
+    .chk-card strong { display: block; font-size: 0.86rem; }
+    .chk-card span { font-size: 0.76rem; color: var(--ink-muted); }
+
+    .sim-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sim-inputs input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+
+    .sim-receipt {
+      position: sticky;
+      top: 96px;
+      background: var(--dark);
+      color: var(--ink-on-dark);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-float);
+      display: grid;
+      gap: 18px;
+    }
+    .rec-price {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.6vw, 3rem);
+      font-weight: 700;
+      color: var(--accent-on-dark);
+      line-height: 1.05;
+    }
+    .rec-note { font-size: 0.82rem; color: var(--ink-on-dark-muted); }
+    .rec-list {
+      list-style: none;
+      padding: 16px 0;
+      margin: 0;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      display: grid;
+      gap: 9px;
+      font-size: 0.86rem;
+    }
+    .rec-list li { display: flex; justify-content: space-between; gap: 12px; }
+    .rec-list li span:first-child { color: var(--ink-on-dark-muted); }
+
+    /* Press & Events + Legal + FAQ */
+    .press-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 44px; }
+    .press-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 24px; }
+    .press-card h3 { font-family: var(--font-display); font-size: 1.38rem; margin: 8px 0 6px; }
+    .press-card p { font-size: 0.86rem; color: var(--ink-muted); margin: 0; }
+
+    .legal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 42px; }
+    .legal-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 22px; }
+    .legal-card h3 { font-size: 0.96rem; margin: 0 0 6px; display: flex; gap: 8px; }
+    .legal-card h3 span { color: var(--accent); }
+    .legal-card p { font-size: 0.85rem; color: var(--ink-muted); margin: 0; }
+
+    .faq-list { display: grid; gap: 10px; max-width: 880px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .faq-q { width: 100%; background: transparent; border: none; padding: 17px 20px; display: flex; justify-content: space-between; align-items: center; text-align: left; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    .faq-a { display: none; padding: 14px 20px 18px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 0.9rem; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { color: var(--accent); font-weight: 700; transition: transform 0.2s; }
+
+    /* Follower Mode View (Dual-Funnel) */
+    #view-seguidores { display: none; }
+    body.mode-followers #view-marcas { display: none; }
+    body.mode-followers #view-seguidores { display: block; }
+
+    .coupon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .coupon-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+    }
+    .coupon-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+      min-width: 152px;
+    }
+    .coupon-code {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-alt);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    /* Dark Gallery */
+    .masonry { columns: 4 220px; column-gap: 16px; }
+    .m-photo { break-inside: avoid; margin: 0 0 16px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-dark); position: relative; }
+    .m-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 12px 10px; background: linear-gradient(180deg, transparent, rgba(14,10,12,0.85)); font-size: 0.74rem; color: #F6F0E8; }
+
+    footer.sig-footer {
+      background: var(--dark);
+      color: var(--ink-on-dark-muted);
+      padding: 56px 0 72px;
+    }
+    .foot-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--line-dark); margin-bottom: 24px; }
+    .foot-grid strong { display: block; color: var(--ink-on-dark); margin-bottom: 6px; font-size: 0.92rem; }
+    .foot-grid a { display: block; font-size: 0.85rem; margin-bottom: 4px; }
+    .foot-grid a:hover { color: var(--accent-on-dark); }
+
+    /* Print / PDF Executive Media Kit View */
+    @media print {
+      body { background: #fff !important; color: #161416 !important; font-size: 11pt; }
+      header.sig-header, .sub-strip, .marquee-wrap, #simulador, #videos, #olhar, .hero-ctas, .no-print { display: none !important; }
+      #view-marcas { display: block !important; }
+      #view-seguidores { display: none !important; }
+      .hero, .sec, .sec-alt, .sec-dark { background: #fff !important; color: #161416 !important; padding: 18pt 0 !important; border: none !important; }
+      .hero-bento { grid-template-columns: 1.4fr 0.6fr !important; }
+      .hero-photo-card { min-height: 220pt !important; box-shadow: none !important; }
+      .b-kpi, .dash-stat, .demo-card, .case-card, .legal-card { border: 1px solid #ccc !important; background: #fff !important; color: #161416 !important; break-inside: avoid; }
+      .b-kpi strong, .hero h1, .hero p.lead { color: #161416 !important; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-bento, .sim-grid, .foot-grid { grid-template-columns: 1fr; }
+      .hero-photo-card { min-height: 400px; }
+      .bento-kpis, .dash-top { grid-template-columns: repeat(2, 1fr); }
+      .demo-grid, .cases-grid, .testi-grid, .press-grid, .legal-grid, .coupon-grid, .addons-check, .sim-inputs { grid-template-columns: 1fr; }
+      .nav-actions .btn-pdf { display: none; }
+      .v-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; scrollbar-width: none; }
+      .v-grid::-webkit-scrollbar { display: none; }
+      .v-card { flex: 0 0 74%; scroll-snap-align: start; }
+      .masonry { columns: 2 140px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 16px; }
+      .sec { padding: 60px 0; }
+      .sig-nav { min-height: auto; padding: 8px 0; gap: 8px; flex-wrap: wrap; }
+      .brand-name { font-size: 1.2rem; }
+      .brand-sub { display: none; }
+      .nav-actions .btn-sm { min-height: 34px; padding: 6px 12px; font-size: 0.74rem; }
+      .funnel-switch { order: 3; width: 100%; justify-content: space-between; padding: 3px; }
+      .fs-btn { flex: 1; text-align: center; font-size: 0.74rem; padding: 6px 8px; }
+      .coupon-card { grid-template-columns: 1fr; }
+      .coupon-actions { flex-direction: row; align-items: center; }
+      .coupon-code { flex: 1; }
+      .sim-builder, .sim-receipt { padding: 20px; }
+    }
+  </style>
+</head>
+<body data-tier="tier-4">
+  <header class="sig-header">
+    <div class="wrap sig-nav">
+      <a href="#inicio" class="brand">
+        <span class="brand-name">Clara Motta</span>
+        <span class="brand-sub">Creator Business Hub · São Paulo</span>
+      </a>
+
+      <div class="funnel-switch" role="tablist" aria-label="Alternar perfil de visitante">
+        <button type="button" class="fs-btn active" id="mode-brands-btn" role="tab" aria-selected="true">Para Marcas &amp; Agências</button>
+        <button type="button" class="fs-btn" id="mode-followers-btn" role="tab" aria-selected="false">Cupons &amp; Seguidores</button>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm btn-pdf" id="print-pdf-btn">Baixar Mídia Kit (PDF)</button>
+        <a class="btn btn-dark btn-sm" href="#simulador" id="nav-sim-cta">Simular Campanha ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: MARCAS & AGÊNCIAS ==================== -->
+  <div id="view-marcas">
+    <nav class="sub-strip no-print" aria-label="Atalhos executivos">
+      <div class="wrap sub-strip-inner">
+        <a href="#analytics">Dashboard de Audiência</a>
+        <a href="#cases">Cases &amp; ROI</a>
+        <a href="#videos">Portfólio 9:16</a>
+        <a href="#simulador">Simulador de Proposta</a>
+        <a href="#olhar">Fotografia</a>
+        <a href="#imprensa">Imprensa &amp; Palestras</a>
+        <a href="#compliance">Jurídico, NF-e &amp; FAQ</a>
+      </div>
+    </nav>
+
+    <section class="hero on-dark" id="inicio">
+      <div class="wrap hero-bento">
+        <div class="hero-main">
+          <div>
+            <div class="hero-top-tags">
+              <span class="h-tag accent">● Agenda Aberta · Q1/Q2 2026</span>
+              <span class="h-tag">CNPJ Ativo &amp; NF-e</span>
+              <span class="h-tag">Atendimento Brasil</span>
+            </div>
+            <h1 class="serif">Influência editorial e <em>performance UGC</em> no mesmo hub.</h1>
+            <p class="lead" id="hero-lead"></p>
+            <div class="hero-ctas">
+              <a class="btn btn-light" href="#simulador">Montar Proposta &amp; Briefing ↗</a>
+              <button type="button" class="btn btn-outline-dark" id="hero-pdf-btn">Exportar Mídia Kit PDF ↓</button>
+            </div>
+          </div>
+
+          <div class="bento-kpis">
+            <div class="b-kpi"><strong class="tabular">407k+</strong><span>Seguidores totais</span></div>
+            <div class="b-kpi"><strong class="tabular">4,7M+</strong><span>Views / mês</span></div>
+            <div class="b-kpi"><strong class="tabular">3,4x</strong><span>ROAS médio UGC</span></div>
+            <div class="b-kpi"><strong class="tabular">72%</strong><span>Recontratação</span></div>
+          </div>
+        </div>
+
+        <div class="hero-photo-card">
+          <img src="../assets/hero-portrait.jpg" alt="Clara Motta — Flagship Creator Portrait" fetchpriority="high" />
+          <div class="hero-photo-overlay">
+            <div>
+              <strong>Clara Motta · @claramotta</strong>
+              <span>Beleza · Skincare · Moda · Wellness · Ads</span>
+            </div>
+            <span class="tabular" style="color:var(--accent-on-dark);font-weight:700;font-size:.86rem">ER 5,4%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap" aria-label="Marcas atendidas">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <section class="sec" id="analytics">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">MÍDIA KIT INTERATIVO · DADOS POR PLATAFORMA</p>
+            <h2 class="serif">Auditoria completa de <em>alcance e audiência.</em></h2>
+          </div>
+          <p class="lead">Alterne entre as redes para inspecionar métricas específicas de entrega, retenção e demografia do público.</p>
+        </div>
+
+        <div class="net-tabs no-print" id="net-tabs" role="tablist"></div>
+        <div class="dash-top" id="dash-top"></div>
+
+        <div class="demo-grid">
+          <div class="demo-card"><h3>Gênero</h3><div id="sig-gender"></div></div>
+          <div class="demo-card"><h3>Faixa Etária</h3><div id="sig-ages"></div></div>
+          <div class="demo-card"><h3>Distribuição Geográfica</h3><div id="sig-geo"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="cases">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">CASES VERIFICÁVEIS &amp; DEPOIMENTOS</p>
+            <h2 class="serif">Resultados reais em <em>vendas e performance.</em></h2>
+          </div>
+          <p class="lead">Combinação de storytelling autêntico com engenharia de ganchos para reduzir CPA e elevar ticket médio.</p>
+        </div>
+        <div class="cases-grid" id="cases-grid"></div>
+        <div class="testi-grid" id="testi-grid"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="videos">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">PORTFÓLIO DE VÍDEOS 9:16</p>
+            <h2 class="serif">Biblioteca de criativos por <em>nicho e ângulo.</em></h2>
+          </div>
+          <p class="lead">Toque em qualquer vídeo para abrir a prévia interativa com decomposição de gancho (00–03s), roteiro e resultados.</p>
+        </div>
+        <div class="filter-bar" id="filter-bar"></div>
+        <div class="v-grid" id="v-grid"></div>
+      </div>
+    </section>
+
+    <!-- SIMULADOR DE PROPOSTA & BRIEFING -->
+    <section class="sec sec-alt" id="simulador">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">ORÇAMENTO TRANSPARENTE &amp; BRIEFING INTELIGENTE</p>
+            <h2 class="serif">Simule sua campanha e envie o <em>briefing pronto.</em></h2>
+          </div>
+          <p class="lead">Personalize formato, volume de entregas, direitos de mídia paga (Whitelisting) e adicionais para receber a estimativa imediata.</p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-builder">
+            <div>
+              <p class="sim-step-title">01 · Escolha o formato da campanha</p>
+              <div class="chip-group" id="sim-types"></div>
+            </div>
+
+            <div>
+              <p class="sim-step-title">02 · Quantidade de vídeos / pacotes</p>
+              <div class="chip-group" id="sim-qty"></div>
+            </div>
+
+            <div>
+              <p class="sim-step-title">03 · Direitos de uso em Mídia Paga (Whitelisting / Dark Post)</p>
+              <div class="chip-group" id="sim-rights"></div>
+            </div>
+
+            <div>
+              <p class="sim-step-title">04 · Adicionais comerciais e operacionais</p>
+              <div class="addons-check" id="sim-addons"></div>
+            </div>
+
+            <div>
+              <p class="sim-step-title">05 · Identificação rápida (opcional)</p>
+              <div class="sim-inputs">
+                <input type="text" id="sim-brand" placeholder="Nome da Marca ou Agência" />
+                <input type="text" id="sim-product" placeholder="Produto / Mês previsto da ação" />
+              </div>
+            </div>
+          </div>
+
+          <aside class="sim-receipt on-dark" aria-live="polite">
+            <div>
+              <p class="eyebrow" style="margin-bottom:6px">ESTIMATIVA COMERCIAL</p>
+              <div class="rec-price tabular" id="rec-price">R$ 1.690</div>
+              <div class="rec-note" id="rec-note">Estimativa transparente · Emissão de NF-e inclusa</div>
+            </div>
+            <ul class="rec-list" id="rec-list"></ul>
+            <div style="display:grid;gap:10px">
+              <button type="button" class="btn btn-light" id="sim-send-wa" style="width:100%">Enviar Briefing no WhatsApp ↗</button>
+              <button type="button" class="btn btn-outline-dark" id="sim-copy-brief" style="width:100%">Copiar Proposta para E-mail / Slack</button>
+            </div>
+            <p style="margin:0;font-size:.76rem;color:var(--ink-on-dark-muted)">
+              * Valores referenciais sujeitos à confirmação de agenda, briefing e prazo de entrega. Retorno comercial em até 4h úteis.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-dark on-dark" id="olhar">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">GALERIA EDITORIAL</p>
+            <h2 class="serif">Fotografia de produto e <em>lifestyle.</em></h2>
+          </div>
+          <p class="lead">Material estático em alta resolução para páginas de produto, anúncios estáticos, e-mail marketing e press kits.</p>
+        </div>
+        <div class="masonry" id="masonry-grid"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="imprensa">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">ALÉM DAS PUBLIS · ECOSSISTEMA 360°</p>
+            <h2 class="serif">Eventos, palestras e <em>co-criação.</em></h2>
+          </div>
+          <p class="lead">Disponível para press days, ativações presenciais, painéis sobre creator economy e desenvolvimento de linhas/kits assinados.</p>
+        </div>
+        <div class="press-grid" id="press-grid"></div>
+
+        <div id="compliance" style="padding-top:24px">
+          <p class="eyebrow">COMPLIANCE, CONTRATO &amp; SEGURANÇA JURÍDICA</p>
+          <h2 class="serif" style="font-size:clamp(1.9rem,3.6vw,2.8rem);margin:0 0 24px">Tudo pronto para aprovação de <em>agências e jurídico.</em></h2>
+          <div class="legal-grid" id="legal-grid"></div>
+        </div>
+
+        <p class="eyebrow" style="margin-top:16px">FAQ COMERCIAL</p>
+        <h3 class="serif" style="font-size:1.95rem;margin:0 0 20px">Perguntas frequentes antes de <em>fechar.</em></h3>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== VIEW 2: SEGUIDORES & CUPONS (DUAL-FUNNEL) ==================== -->
+  <div id="view-seguidores">
+    <section class="hero on-dark" style="padding:56px 0">
+      <div class="wrap" style="max-width:860px;text-align:center">
+        <p class="eyebrow">CLARA MOTTA · LINK OFICIAL DA BIO</p>
+        <h2 class="serif" style="font-size:clamp(2.4rem,5vw,4.3rem);max-width:none;margin:12px auto 18px">Meus <em>cupons ativos</em> e achadinhos favoritos.</h2>
+        <p class="lead" style="margin-inline:auto">
+          Todos os descontos reais que negociei com as marcas que eu realmente uso na rotina — toque para copiar o cupom em 1 segundo.
+        </p>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-light" id="back-to-brands-btn">É uma marca ou agência? Ver Mídia Kit ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">DESCONTOS VERIFICADOS</p>
+            <h2 class="serif">Cupons de desconto <em>exclusivos.</em></h2>
+          </div>
+          <p class="lead">Atualizados mensalmente. Aproveite na sua próxima reposição de skincare, cabelo, moda ou wellness.</p>
+        </div>
+        <div class="coupon-grid" id="coupon-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="sig-footer on-dark">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <strong style="font-family:var(--font-display);font-size:1.4rem">Clara Motta</strong>
+          <p style="margin:6px 0 0;font-size:.86rem">Influenciadora Digital &amp; UGC Creator · São Paulo, SP. Conteúdo editorial que transforma atenção em vendas.</p>
+        </div>
+        <div>
+          <strong>Comercial &amp; Publis</strong>
+          <a id="f-email" href="#"></a>
+          <a id="f-wa" target="_blank" rel="noopener"></a>
+        </div>
+        <div>
+          <strong>Assessoria &amp; Imprensa</strong>
+          <a id="f-press" href="#"></a>
+          <span style="font-size:.82rem" id="f-agency"></span>
+        </div>
+        <div>
+          <strong>Canais Oficiais</strong>
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram @claramotta ↗</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok @claramotta ↗</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener">YouTube Shorts ↗</a>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.8rem">
+        <span>Clara Motta · Tier 4 Signature (Creator Business Hub)</span>
+        <span>Modelo Demonstrativo Padrão · Perfil Fictício · © 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../shared/creator-data.js"></script>
+  <script src="../shared/video-modal.js"></script>
+  <script src="../shared/theme-bar.js"></script>
+  <script>
+    (function () {
+      const D = window.CREATOR_DATA;
+      document.getElementById("hero-lead").textContent = D.profile.subheadline;
+      document.getElementById("f-email").textContent = D.contact.email;
+      document.getElementById("f-email").href = `mailto:${D.contact.email}`;
+      document.getElementById("f-wa").textContent = `WhatsApp: ${D.contact.whatsappDisplay}`;
+      document.getElementById("f-wa").href = window.buildWhatsAppUrl(`Olá ${D.profile.firstName}! Vim pelo seu hub oficial.`);
+      document.getElementById("f-press").textContent = D.contact.pressEmail;
+      document.getElementById("f-press").href = `mailto:${D.contact.pressEmail}`;
+      document.getElementById("f-agency").textContent = D.contact.agency;
+
+      // Dual-Funnel Switcher
+      const btnBrands = document.getElementById("mode-brands-btn");
+      const btnFollowers = document.getElementById("mode-followers-btn");
+      function setMode(mode) {
+        const isFol = mode === "followers";
+        document.body.classList.toggle("mode-followers", isFol);
+        btnBrands.classList.toggle("active", !isFol);
+        btnFollowers.classList.toggle("active", isFol);
+        btnBrands.setAttribute("aria-selected", String(!isFol));
+        btnFollowers.setAttribute("aria-selected", String(isFol));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      btnBrands.addEventListener("click", () => setMode("brands"));
+      btnFollowers.addEventListener("click", () => setMode("followers"));
+      document.getElementById("back-to-brands-btn").addEventListener("click", () => setMode("brands"));
+
+      // Print / PDF Export
+      function triggerPdf() {
+        setMode("brands");
+        setTimeout(() => window.print(), 120);
+      }
+      document.getElementById("print-pdf-btn").addEventListener("click", triggerPdf);
+      document.getElementById("hero-pdf-btn").addEventListener("click", triggerPdf);
+
+      // Marquee
+      const logos = D.brands
+        .map((b) => `<div class="logo-card"><strong class="${b.style === "serif" ? "s-serif" : ""}">${b.name}</strong><span>${b.category}</span></div>`)
+        .join("");
+      document.getElementById("marquee-track").innerHTML = logos + logos;
+
+      // Multi-Network Interactive Audience Dashboard
+      const views = {
+        all: {
+          label: "Visão Consolidada",
+          stats: [
+            { l: "Seguidores Totais", v: D.aggregateMetrics.totalFollowers, s: "3 plataformas ativas" },
+            { l: "Alcance Mensal", v: D.aggregateMetrics.monthlyViews, s: "Orgânico + Collab" },
+            { l: "Engajamento Médio", v: D.aggregateMetrics.avgEngagement, s: "Acima da média BR (2,1%)" },
+            { l: "CTR Médio em Links", v: D.aggregateMetrics.avgCtr, s: "Stories & Bio rastreável" }
+          ]
+        },
+        ig: {
+          label: "Instagram",
+          stats: [
+            { l: "Seguidores", v: "148 mil", s: "@claramotta" },
+            { l: "Alcance Mensal", v: "1,4M", s: "Média 42k views/Reels" },
+            { l: "Engajamento (ER)", v: "4,8%", s: "18k views médios/Stories" },
+            { l: "Salvamentos Médios", v: "2.400+", s: "Por Reels de review" }
+          ]
+        },
+        tt: {
+          label: "TikTok",
+          stats: [
+            { l: "Seguidores", v: "215 mil", s: "@claramotta" },
+            { l: "Views Mensais", v: "2,9M", s: "Alto potencial viral" },
+            { l: "Engajamento (ER)", v: "6,2%", s: "Retenção 3s: 68%+" },
+            { l: "Spark Ads Ready", v: "100%", s: "Código de impulsionamento" }
+          ]
+        },
+        yt: {
+          label: "YouTube Shorts",
+          stats: [
+            { l: "Inscritos", v: "44 mil", s: "Clara Motta Oficial" },
+            { l: "Views Mensais", v: "480 mil", s: "Tráfego de busca perene" },
+            { l: "Engajamento (ER)", v: "5,1%", s: "Resenhas de alta intenção" },
+            { l: "Vida Útil do Vídeo", v: "6+ meses", s: "Indexado no Google/YT" }
+          ]
+        }
+      };
+
+      let activeNet = "all";
+      function renderDashboard() {
+        document.getElementById("net-tabs").innerHTML = Object.keys(views)
+          .map((k) => `<button type="button" class="net-tab ${k === activeNet ? "active" : ""}" data-net="${k}">${views[k].label}</button>`)
+          .join("");
+        document.querySelectorAll("#net-tabs .net-tab").forEach((b) =>
+          b.addEventListener("click", () => { activeNet = b.dataset.net; renderDashboard(); })
+        );
+        document.getElementById("dash-top").innerHTML = views[activeNet].stats
+          .map((st) => `<div class="dash-stat"><span class="lbl">${st.l}</span><strong class="tabular">${st.v}</strong><small>${st.s}</small></div>`)
+          .join("");
+      }
+      renderDashboard();
+
+      function drawBars(id, items) {
+        document.getElementById(id).innerHTML = items
+          .map((i) => `<div class="bar-row"><div class="bar-meta"><span>${i.label}</span><strong class="tabular">${i.pct}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${i.pct}%"></div></div></div>`)
+          .join("");
+      }
+      drawBars("sig-gender", D.demographics.gender);
+      drawBars("sig-ages", D.demographics.ages);
+      drawBars("sig-geo", D.demographics.locations);
+
+      // Cases & Testimonials
+      document.getElementById("cases-grid").innerHTML = D.caseStudies
+        .map(
+          (c) => `
+          <article class="case-card">
+            <div class="case-img"><img src="${c.image}" alt="${c.campaign}" loading="lazy" /><span class="case-pill">${c.brand}</span></div>
+            <div class="case-body">
+              <div><div class="case-fmt">${c.format}</div><h3>${c.campaign}</h3><p>${c.summary}</p></div>
+              <div class="case-kpis">${c.metrics.map((m) => `<div><strong class="tabular">${m.value}</strong><span>${m.label}</span></div>`).join("")}</div>
+            </div>
+          </article>`
+        )
+        .join("");
+
+      document.getElementById("testi-grid").innerHTML = D.testimonials
+        .map((t) => `<blockquote class="testi"><p>“${t.quote}”</p><footer><strong>${t.author}</strong><span>${t.role}</span></footer></blockquote>`)
+        .join("");
+
+      // Videos
+      const cats = [
+        { id: "all", label: "Todos" },
+        { id: "skincare", label: "Skincare" },
+        { id: "haircare", label: "Haircare" },
+        { id: "maquiagem", label: "Maquiagem" },
+        { id: "moda", label: "Moda" },
+        { id: "unboxing", label: "Unboxing" },
+        { id: "wellness", label: "Wellness" }
+      ];
+      let vCat = "all";
+      function renderVideos() {
+        document.getElementById("filter-bar").innerHTML = cats
+          .map((c) => `<button type="button" class="f-btn ${c.id === vCat ? "active" : ""}" data-c="${c.id}">${c.label}</button>`)
+          .join("");
+        document.querySelectorAll("#filter-bar .f-btn").forEach((b) =>
+          b.addEventListener("click", () => { vCat = b.dataset.c; renderVideos(); })
+        );
+        const list = vCat === "all" ? D.portfolioVideos : D.portfolioVideos.filter((v) => v.category === vCat);
+        document.getElementById("v-grid").innerHTML = list
+          .map(
+            (v) => `
+            <button type="button" class="v-card" onclick="window.openVideoPreview('${v.id}')">
+              <div class="v-media"><img src="${v.image}" alt="${v.title}" loading="lazy" /><span class="v-dur tabular">${v.duration}</span><span class="v-play" aria-hidden="true">▶</span></div>
+              <div class="v-body"><div class="v-tag">${v.brand} · ${v.format}</div><div class="v-title">${v.title}</div><div class="v-kpi">${v.kpi}</div></div>
+            </button>`
+          )
+          .join("");
+      }
+      renderVideos();
+
+      // INTERACTIVE PROPOSAL & BRIEFING SIMULATOR
+      const SIM_TYPES = [
+        { id: "ugc", label: "Pack UGC Ads", baseUnit: 620, desc: "Criativos 4K + 2 hooks por vídeo para canais e anúncios da marca", sla: "5–7 dias úteis" },
+        { id: "publi", label: "Publi Reels + Stories", baseUnit: 2200, desc: "Reels Collab + espelho TikTok + 4 Stories com link", sla: "7 dias úteis" },
+        { id: "combo360", label: "Combo 360° (UGC + Publi)", baseUnit: 3200, desc: "Campanha completa no perfil + criativos dedicados para Ads", sla: "7–10 dias úteis" },
+        { id: "embaixadoria", label: "Embaixadoria Mensal", baseUnit: 4500, desc: "Presença contínua mensal + entregas combinadas", sla: "Calendário mensal" },
+        { id: "evento", label: "Presença VIP / Palestra", baseUnit: 2800, desc: "Cobertura presencial em SP/RJ ou participação em painel", sla: "Conforme agenda" }
+      ];
+      const SIM_QTYS = [1, 2, 3, 4];
+      const SIM_RIGHTS = [
+        { id: "30d", label: "Orgânico + 30d Ads (Incluso)", mult: 1.0 },
+        { id: "90d", label: "Whitelisting / Ads 90 dias (+25%)", mult: 1.25 },
+        { id: "180d", label: "Whitelisting / Ads 180 dias (+50%)", mult: 1.5 }
+      ];
+      const SIM_ADDONS = [
+        { id: "excl", label: "Exclusividade de segmento (30d)", detail: "+30% sobre base", pct: 0.30, flat: 0 },
+        { id: "raw", label: "Arquivos brutos (Raw Footage)", detail: "+ R$ 350", pct: 0, flat: 350 },
+        { id: "exp", label: "Entrega Expressa (72h úteis)", detail: "+ R$ 300", pct: 0, flat: 300 },
+        { id: "agencia", label: "Faturamento Agência 30d + NF-e", detail: "Sem custo extra", pct: 0, flat: 0 }
+      ];
+
+      const state = { type: "ugc", qty: 3, rights: "30d", addons: new Set(["agencia"]) };
+
+      function formatBRL(num) {
+        return num.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+      }
+
+      function computeSim() {
+        const t = SIM_TYPES.find((x) => x.id === state.type);
+        const r = SIM_RIGHTS.find((x) => x.id === state.rights);
+        const volDiscount = state.qty >= 4 ? 0.88 : state.qty === 3 ? 0.91 : state.qty === 2 ? 0.95 : 1;
+        const base = t.baseUnit * state.qty * volDiscount;
+        let extraPct = 0;
+        let extraFlat = 0;
+        const chosenAddons = [];
+        SIM_ADDONS.forEach((a) => {
+          if (state.addons.has(a.id)) {
+            extraPct += a.pct;
+            extraFlat += a.flat;
+            chosenAddons.push(a.label);
+          }
+        });
+        const total = Math.round(base * (r.mult + extraPct) + extraFlat);
+        return { t, r, total, chosenAddons, volDiscount };
+      }
+
+      function renderSimulator() {
+        document.getElementById("sim-types").innerHTML = SIM_TYPES.map(
+          (t) => `<button type="button" class="sim-chip ${state.type === t.id ? "active" : ""}" data-st="${t.id}">${t.label}</button>`
+        ).join("");
+        document.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => { state.type = b.dataset.st; renderSimulator(); }));
+
+        document.getElementById("sim-qty").innerHTML = SIM_QTYS.map(
+          (q) => `<button type="button" class="sim-chip ${state.qty === q ? "active" : ""}" data-sq="${q}">${q}x ${q >= 3 ? "(desc. volume)" : ""}</button>`
+        ).join("");
+        document.querySelectorAll("[data-sq]").forEach((b) => b.addEventListener("click", () => { state.qty = Number(b.dataset.sq); renderSimulator(); }));
+
+        document.getElementById("sim-rights").innerHTML = SIM_RIGHTS.map(
+          (r) => `<button type="button" class="sim-chip ${state.rights === r.id ? "active" : ""}" data-sr="${r.id}">${r.label}</button>`
+        ).join("");
+        document.querySelectorAll("[data-sr]").forEach((b) => b.addEventListener("click", () => { state.rights = b.dataset.sr; renderSimulator(); }));
+
+        document.getElementById("sim-addons").innerHTML = SIM_ADDONS.map(
+          (a) => `
+          <label class="chk-card">
+            <input type="checkbox" data-sa="${a.id}" ${state.addons.has(a.id) ? "checked" : ""} />
+            <div><strong>${a.label}</strong><span>${a.detail}</span></div>
+          </label>`
+        ).join("");
+        document.querySelectorAll("[data-sa]").forEach((chk) =>
+          chk.addEventListener("change", () => {
+            if (chk.checked) state.addons.add(chk.dataset.sa);
+            else state.addons.delete(chk.dataset.sa);
+            updateReceipt();
+          })
+        );
+
+        updateReceipt();
+      }
+
+      function buildProposalText() {
+        const { t, r, total, chosenAddons } = computeSim();
+        const brand = document.getElementById("sim-brand").value.trim() || "[Minha Marca]";
+        const prod = document.getElementById("sim-product").value.trim() || "[Produto / Período]";
+        return [
+          `Olá ${D.profile.firstName}! Montei esta pré-proposta no seu site:`,
+          `• Marca/Agência: ${brand}`,
+          `• Produto/Período: ${prod}`,
+          `• Formato: ${t.label} (${state.qty}x)`,
+          `• Licenciamento: ${r.label}`,
+          `• Adicionais: ${chosenAddons.length ? chosenAddons.join(", ") : "Nenhum"}`,
+          `• Estimativa exibida: ${formatBRL(total)}`,
+          `Podemos validar agenda e seguir com o briefing e contrato?`
+        ].join("\n");
+      }
+
+      function updateReceipt() {
+        const { t, r, total, chosenAddons, volDiscount } = computeSim();
+        document.getElementById("rec-price").textContent = formatBRL(total);
+        document.getElementById("rec-note").textContent = `${t.desc} · SLA: ${t.sla}`;
+        const rows = [
+          ["Formato", `${t.label} (${state.qty}x)`],
+          ["Desconto de volume", volDiscount < 1 ? `${Math.round((1 - volDiscount) * 100)}% aplicado` : "Padrão"],
+          ["Licenciamento Ads", r.label],
+          ["Adicionais", chosenAddons.length ? `${chosenAddons.length} selecionado(s)` : "Nenhum"],
+          ["Documentação", "NF-e + Contrato Digital"]
+        ];
+        document.getElementById("rec-list").innerHTML = rows.map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join("");
+      }
+
+      renderSimulator();
+      document.getElementById("sim-send-wa").addEventListener("click", () => {
+        window.open(window.buildWhatsAppUrl(buildProposalText()), "_blank", "noopener");
+      });
+      document.getElementById("sim-copy-brief").addEventListener("click", () => {
+        window.copyTextSafe(buildProposalText(), "Proposta e briefing copiados!");
+      });
+
+      // Gallery, Press, Legal, FAQ
+      document.getElementById("masonry-grid").innerHTML = D.gallery
+        .map((g) => `<figure class="m-photo"><img src="${g.src}" alt="${g.caption}" loading="lazy" /><figcaption class="m-cap">${g.caption}</figcaption></figure>`)
+        .join("");
+
+      document.getElementById("press-grid").innerHTML = D.pressAndEvents
+        .map((p) => `<article class="press-card"><p class="eyebrow" style="margin-bottom:6px">${p.type}</p><h3>${p.title}</h3><p>${p.venue}</p></article>`)
+        .join("");
+
+      document.getElementById("legal-grid").innerHTML = D.legalCompliance
+        .map((l) => `<article class="legal-card"><h3><span>✓</span>${l.title}</h3><p>${l.detail}</p></article>`)
+        .join("");
+
+      document.getElementById("faq-list").innerHTML = D.faqs
+        .map(
+          (f, i) => `
+          <div class="faq-item ${i === 0 ? "open" : ""}">
+            <button type="button" class="faq-q" aria-expanded="${i === 0}"><span>${f.q}</span><span class="faq-icon">+</span></button>
+            <div class="faq-a">${f.a}</div>
+          </div>`
+        )
+        .join("");
+      document.querySelectorAll(".faq-q").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const it = btn.parentElement;
+          btn.setAttribute("aria-expanded", String(it.classList.toggle("open")));
+        })
+      );
+
+      // Follower Coupons View
+      document.getElementById("coupon-grid").innerHTML = D.followerCoupons
+        .map(
+          (c) => `
+          <article class="coupon-card">
+            <div>
+              <p class="eyebrow" style="margin-bottom:6px">${c.category}</p>
+              <h3 class="serif" style="font-size:1.5rem;margin:0 0 6px">${c.brand}</h3>
+              <p style="margin:0;color:var(--ink-muted);font-size:.9rem">${c.offer}</p>
+            </div>
+            <div class="coupon-actions">
+              <span class="coupon-code">${c.code}</span>
+              <button type="button" class="btn btn-dark btn-sm" onclick="window.copyTextSafe('${c.code}', 'Cupom ${c.code} copiado!')">Copiar Cupom</button>
+            </div>
+          </article>`
+        )
+        .join("");
+    })();
+  </script>
+</body>
+</html>
