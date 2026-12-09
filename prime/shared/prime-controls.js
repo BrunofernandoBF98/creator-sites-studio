@@ -55,6 +55,7 @@
       }
       .pdb-link.active { background: var(--accent, #F59E0B); color: var(--accent-ink, #0B0C0E); border-color: transparent; }
       .pdb-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .pdb-actions-full { grid-column: 1 / -1; }
       .pdb-hub {
         padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,0.10);
         color: #fff; font-size: 11.5px; font-weight: 600; text-align: center;
@@ -98,29 +99,30 @@
     wrap.innerHTML = `
       <div class="pdb-panel" id="pdb-panel">
         <div class="pdb-head">
-          <span class="pdb-title">Linha Prime · Camaleão Demo</span>
+          <span class="pdb-title">Linha Prime · Tiers &amp; Nicho</span>
           <button type="button" class="pdb-close" id="pdb-close" aria-label="Fechar painel">✕</button>
         </div>
         <div class="pdb-sec">
-          <span class="pdb-lbl">1. Simular Nicho no Mesmo Template:</span>
+          <span class="pdb-lbl">1. Alternar Nível (Tier) deste Layout:</span>
+          <div class="pdb-tiers" id="pdb-tiers">${buildTierHtml(ctx.nicheKey, ctx.theme)}</div>
+        </div>
+        <div class="pdb-sec">
+          <span class="pdb-lbl">2. Trocar Nicho no Mesmo Template:</span>
           <div class="pdb-grid">${nichesHtml}</div>
         </div>
         <div class="pdb-sec">
-          <span class="pdb-lbl">2. Trocar Identidade Visual ao Vivo:</span>
+          <span class="pdb-lbl">3. Trocar Identidade Visual ao Vivo:</span>
           <div class="pdb-grid">${themesHtml}</div>
-        </div>
-        <div class="pdb-sec">
-          <span class="pdb-lbl">3. Alternar Nível (Tier):</span>
-          <div class="pdb-tiers" id="pdb-tiers">${buildTierHtml(ctx.nicheKey, ctx.theme)}</div>
         </div>
         <div class="pdb-sec pdb-actions">
           <button type="button" class="pdb-hub" id="pdb-copy-url">Copiar Link Nicho</button>
-          <a class="pdb-hub" href="../../index.html">← Vitrine Geral</a>
+          <a class="pdb-hub" href="../../tier-1-essencial/index.html">Ir p/ Beleza ↗</a>
+          <a class="pdb-hub pdb-actions-full" href="../../index.html">← Voltar para Vitrine Comercial</a>
         </div>
       </div>
       <button type="button" class="pdb-btn" id="pdb-toggle" aria-expanded="false">
         <span class="pdb-dot"></span>
-        <span id="pdb-btn-label">${ctx.niche.shortLabel} · Trocar Nicho / ID</span>
+        <span id="pdb-btn-label">${ctx.niche.shortLabel} · Tiers &amp; ID</span>
       </button>
     `;
     document.body.appendChild(wrap);
@@ -136,7 +138,7 @@
       url.searchParams.set("theme", curTheme);
       window.history.replaceState({}, "", url.toString());
       wrap.querySelector("#pdb-tiers").innerHTML = buildTierHtml(curNiche, curTheme);
-      wrap.querySelector("#pdb-btn-label").textContent = `${window.PRIME_NICHES[curNiche].shortLabel} · Trocar Nicho / ID`;
+      wrap.querySelector("#pdb-btn-label").textContent = `${window.PRIME_NICHES[curNiche].shortLabel} · Tiers & ID`;
     }
 
     toggle.addEventListener("click", () => {

@@ -11,6 +11,9 @@
     const savedTheme = urlParams.get("theme") || localStorage.getItem("expert_site_theme") || "editorial";
     document.documentElement.setAttribute("data-theme", savedTheme);
 
+    // Na Vitrine Comercial (página inicial), não exibir o botão flutuante de Tiers
+    if (currentTier === "hub") return;
+
     // Inject scoped styles for toolbar
     const style = document.createElement("style");
     style.textContent = `
@@ -151,16 +154,21 @@
         display: block;
         width: 100%;
         text-align: center;
-        padding: 9px 12px;
+        padding: 9px 10px;
         border-radius: 10px;
         background: rgba(255,255,255,0.09);
         color: #FFFFFF;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 600;
         text-decoration: none;
       }
       .dpb-hub:hover {
         background: rgba(255,255,255,0.16);
+      }
+      .dpb-foot-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
       }
       @media print {
         #demo-presentation-bar { display: none !important; }
@@ -201,26 +209,25 @@
     wrap.innerHTML = `
       <div class="dpb-panel" id="dpb-panel">
         <div class="dpb-head">
-          <span class="dpb-title">Modo Apresentação · Demo</span>
+          <span class="dpb-title">Linha Beleza &amp; UGC · Tiers</span>
           <button type="button" class="dpb-close" id="dpb-close" aria-label="Fechar painel">✕</button>
         </div>
         <div class="dpb-sec">
-          <span class="dpb-label">Testar Identidade Visual ao vivo:</span>
-          <div class="dpb-themes">${themesHtml}</div>
-        </div>
-        <div class="dpb-sec">
-          <span class="dpb-label">Alternar Tier de Protótipo:</span>
+          <span class="dpb-label">1. Alternar Nível (Tier) deste Layout:</span>
           <div class="dpb-tiers">${tiersHtml}</div>
         </div>
-        ${
-          currentTier !== "hub"
-            ? `<div class="dpb-sec"><a class="dpb-hub" href="../index.html?theme=${savedTheme}">← Voltar para Vitrine Comercial (4 Tiers)</a></div>`
-            : ""
-        }
+        <div class="dpb-sec">
+          <span class="dpb-label">2. Testar Identidade Visual ao vivo:</span>
+          <div class="dpb-themes">${themesHtml}</div>
+        </div>
+        <div class="dpb-sec dpb-foot-grid">
+          <a class="dpb-hub" data-static-link="true" href="../prime/tier-1-start/index.html?nicho=esportes">Ir p/ Linha Prime ↗</a>
+          <a class="dpb-hub" href="../index.html?theme=${savedTheme}">← Vitrine Geral</a>
+        </div>
       </div>
       <button type="button" class="dpb-toggle" id="dpb-toggle" aria-expanded="false">
         <span class="dpb-dot"></span>
-        <span>Trocar ID Visual / Tiers</span>
+        <span>Tiers &amp; ID Visual (Beleza)</span>
       </button>
     `;
 
@@ -246,8 +253,8 @@
         wrap.querySelectorAll("[data-set-theme]").forEach((b) =>
           b.classList.toggle("active", b.getAttribute("data-set-theme") === theme)
         );
-        // Update links to carry selected theme
-        wrap.querySelectorAll("a[href]").forEach((a) => {
+        // Update internal Beleza links to carry selected theme (preserve Prime static link)
+        wrap.querySelectorAll("a[href]:not([data-static-link])").forEach((a) => {
           const base = a.getAttribute("href").split("?")[0];
           a.setAttribute("href", `${base}?theme=${theme}`);
         });
